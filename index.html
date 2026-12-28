@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Crónica de A Coruña - Agotadas las entradas del musical de Michael Jackson en el Palacio de la Ópera</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --paper: #ffffff;
+      --ink: #111827;
+      --muted: #525866;
+      --line: #e2e5ea;
+      --accent: #b91c1c;
+      --accent-dark: #991b1b;
+      --navy: #0f172a;
+      --gold: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      background-color: var(--navy);
+      color: #e5e7eb;
+      font-size: 12px;
+      padding: 8px 16px;
+    }
+
+    .top-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .top-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .top-links a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-sub {
+      background-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    /* Cabecera del periódico */
+    .masthead {
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      padding: 20px 16px 14px;
+    }
+
+    .masthead h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: 0.04em;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.05;
+    }
+
+    .masthead .tagline {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* Navegación */
+    .nav-bar {
+      background-color: var(--paper);
+      border-bottom: 2px solid var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-list {
+      max-width: 1120px;
+      margin: 0 auto;
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 16px;
+      overflow-x: auto;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav-list a:hover,
+    .nav-list a.active {
+      color: var(--accent);
+    }
+
+    /* Cintillo Última Hora */
+    .breaking {
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      padding: 8px 16px;
+    }
+
+    .breaking-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .breaking-badge {
+      background-color: #ffffff;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 11px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 28px;
+    }
+
+    /* Artículo principal */
+    .article-card {
+      background-color: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .headline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      line-height: 1.18;
+      color: var(--navy);
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .subheadline {
+      font-size: 1.08rem;
+      color: var(--muted);
+      line-height: 1.48;
+      margin-bottom: 18px;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta-bar strong {
+      color: var(--ink);
+    }
+
+    .share-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .share-btn {
+      border: 1px solid var(--line);
+      background-color: #f9fafb;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .share-btn:hover {
+      background-color: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* Ilustración hero SVG */
+    .hero-figure {
+      margin-bottom: 22px;
+    }
+
+    .hero-figure svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+
+    .figcaption {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* Cuerpo del artículo */
+    .article-body p {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #1f2937;
+      margin-bottom: 16px;
+    }
+
+    .article-body p.lead::first-letter {
+      float: left;
+      font-size: 3.1rem;
+      line-height: 0.9;
+      padding-right: 8px;
+      padding-top: 4px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    /* Caja de servicio / estado */
+    .info-box {
+      background-color: #fef2f2;
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: 16px 18px;
+      margin: 22px 0;
+    }
+
+    .info-box h3 {
+      font-size: 15px;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .info-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .info-item strong {
+      color: var(--ink);
+    }
+
+    .status-soldout {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Formulario de lista de espera */
+    .waitlist-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #fecaca;
+    }
+
+    .waitlist-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .waitlist-form input {
+      flex: 1;
+      min-width: 190px;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .waitlist-form button {
+      background-color: var(--navy);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .waitlist-form button:hover {
+      background-color: var(--accent);
+    }
+
+    .waitlist-msg {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #166534;
+      display: none;
+    }
+
+    /* Columna lateral */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .side-card {
+      background-color: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .side-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .most-read {
+      list-style: none;
+    }
+
+    .most-read li {
+      display: flex;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .most-read li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .rank {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--accent);
+      min-width: 22px;
+      line-height: 1;
+    }
+
+    .event-list {
+      list-style: none;
+    }
+
+    .event-list li {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+
+    .event-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .event-date {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .event-status {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background-color: #fee2e2;
+      color: var(--accent-dark);
+    }
+
+    .event-status.ok {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px 16px;
+      margin-top: 32px;
+      font-size: 13px;
+    }
+
+    .footer strong {
+      color: #ffffff;
+    }
+
+    /* Responsive móvil */
+    @media (max-width: 860px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin: 14px auto;
+      }
+
+      .article-card {
+        padding: 18px;
+      }
+
+      .nav-list {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span>Lunes, 28 de diciembre de 2026 | Edición A Coruña • Galicia</span>
+      <div class="top-links">
+        <a href="#">Boletines</a>
+        <a href="#" class="btn-sub">Suscríbete</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabecera -->
+  <header class="masthead">
+    <h1>LA CRÓNICA</h1>
+    <p class="tagline">Diario digital de A Coruña y Galicia</p>
+  </header>
+
+  <!-- Navegación -->
+  <nav class="nav-bar" aria-label="Secciones">
+    <ul class="nav-list">
+      <li><a href="#">Portada</a></li>
+      <li><a href="#">A Coruña</a></li>
+      <li><a href="#">Cultura</a></li>
+      <li><a href="#">Galicia</a></li>
+      <li><a href="#" class="active">Espectáculos</a></li>
+      <li><a href="#">Opinión</a></li>
+    </ul>
+  </nav>
+
+  <!-- Cintillo Última Hora -->
+  <div class="breaking">
+    <div class="breaking-inner">
+      <span class="breaking-badge">Última hora</span>
+      <span>Agotadas las localidades en el Palacio de la Ópera de A Coruña para el musical de Michael Jackson del 13 de marzo.</span>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <main class="container">
+
+    <!-- Noticia -->
+    <article class="article-card">
+      <span class="kicker">A Coruña • Espectáculos</span>
+      <h2 class="headline">Agotadas todas las entradas para el musical de Michael Jackson del 13 de marzo en el Palacio de la Ópera de A Coruña</h2>
+      <p class="subheadline">El recinto de la Glorieta de América colgará el cartel de completo en su función nocturna tras una fuerte demanda en taquilla y canales digitales. La organización habilita una lista de espera por si se liberan devoluciones.</p>
+
+      <div class="meta-bar">
+        <div>
+          Por <strong>Redacción Cultura</strong> • A Coruña<br />
+          Actualizado el 28/12/2026 a las 21:46 h
+        </div>
+        <div class="share-btns">
+          <button class="share-btn" type="button" onclick="copiarEnlace()">Copiar enlace</button>
+          <button class="share-btn" type="button" onclick="window.print()">Imprimir</button>
+        </div>
+      </div>
+
+      <!-- Ilustración SVG autocontenida -->
+      <figure class="hero-figure">
+        <svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartel del musical de Michael Jackson en el Palacio de la Ópera de A Coruña con sello de agotado">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#090d16" />
+              <stop offset="55%" stop-color="#1e1b4b" />
+              <stop offset="100%" stop-color="#450a0a" />
+            </linearGradient>
+            <radialGradient id="spot" cx="50%" cy="22%" r="60%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="800" height="420" fill="url(#bgGrad)" />
+          <ellipse cx="400" cy="110" rx="340" ry="200" fill="url(#spot)" />
+          <!-- Focos -->
+          <polygon points="150,0 240,0 380,420 200,420" fill="#ffffff" opacity="0.06" />
+          <polygon points="650,0 560,0 420,420 600,420" fill="#ffffff" opacity="0.06" />
+          <!-- Escenario -->
+          <rect x="0" y="340" width="800" height="80" fill="#0f172a" />
+          <line x1="0" y1="340" x2="800" y2="340" stroke="#f59e0b" stroke-width="3" opacity="0.7" />
+          <!-- Texto principal -->
+          <text x="400" y="135" text-anchor="middle" fill="#fbbf24" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4">ESPECTÁCULO INTERNACIONAL</text>
+          <text x="400" y="205" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="52" font-weight="900">MICHAEL JACKSON</text>
+          <text x="400" y="248" text-anchor="middle" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="5">EL MUSICAL</text>
+          <text x="400" y="295" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="20">Palacio de la Ópera • A Coruña</text>
+          <text x="400" y="385" text-anchor="middle" fill="#fbbf24" font-family="Arial, sans-serif" font-size="20" font-weight="700">13 DE MARZO</text>
+          <!-- Sello AGOTADO -->
+          <g transform="translate(400,200) rotate(-14)">
+            <rect x="-250" y="-44" width="500" height="88" rx="8" fill="#b91c1c" fill-opacity="0.93" stroke="#ffffff" stroke-width="5" />
+            <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="40" font-weight="900" letter-spacing="4">¡AGOTADO!</text>
+            <text x="0" y="30" text-anchor="middle" fill="#fef08a" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2">13 MARZO • A CORUÑA</text>
+          </g>
+        </svg>
+        <figcaption class="figcaption">Cartel promocional del tributo musical a Michael Jackson programado en el Palacio de la Ópera de A Coruña para el 13 de marzo, ya sin entradas disponibles.</figcaption>
+      </figure>
+
+      <!-- Cuerpo de la noticia -->
+      <div class="article-body">
+        <p class="lead">El musical tributo a Michael Jackson previsto para el próximo <strong>13 de marzo</strong> en el <strong>Palacio de la Ópera de A Coruña</strong> ha vendido la totalidad de las localidades disponibles. Tanto el patio de butacas como los palcos y el anfiteatro han quedado completamente cubiertos ante la expectación generada en la ciudad herculina.</p>
+
+        <p>Fuentes de la promotora confirman que la venta se aceleró notablemente durante las últimas jornadas, agotando primero las zonas centrales de visibilidad óptima y completando finalmente el aforo restante en la plataforma oficial de venta anticipada.</p>
+
+        <p>El espectáculo propone un recorrido en directo por los mayores éxitos del llamado Rey del Pop, acompañado por banda de músicos, cuerpo de baile y un montaje de iluminación y sonido adaptado a la acústica del auditorio coruñés.</p>
+
+        <p>Desde la organización advierten al público que no adquiera entradas en páginas de reventa no autorizadas y recomiendan permanecer atentos a posibles liberaciones puntuales de última hora en los canales oficiales del recinto.</p>
+      </div>
+
+      <!-- Caja de servicio -->
+      <section class="info-box" aria-label="Información de servicio">
+        <h3>Información de la función</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <span>Recinto</span>
+            <strong>Palacio de la Ópera (A Coruña)</strong>
+          </div>
+          <div class="info-item">
+            <span>Fecha</span>
+            <strong>13 de marzo</strong>
+          </div>
+          <div class="info-item">
+            <span>Estado</span>
+            <strong class="status-soldout">ENTRADAS AGOTADAS</strong>
+          </div>
+        </div>
+
+        <div class="waitlist-box">
+          <strong style="font-size:13.5px;">Lista de espera para posibles devoluciones:</strong>
+          <form class="waitlist-form" onsubmit="apuntarse(event)">
+            <input type="email" id="emailInput" placeholder="Tu correo electrónico" required />
+            <button type="submit">Avisarme</button>
+          </form>
+          <p class="waitlist-msg" id="waitlistMsg">Registro completado. Te avisaremos si se libera alguna entrada para el 13 de marzo.</p>
+        </div>
+      </section>
+    </article>
+
+    <!-- Columna lateral -->
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3 class="side-title">Lo más leído</h3>
+        <ol class="most-read">
+          <li>
+            <span class="rank">1</span>
+            <a href="#">Agotadas las entradas del musical de Michael Jackson en el Palacio de la Ópera</a>
+          </li>
+          <li>
+            <span class="rank">2</span>
+            <a href="#">Así queda el calendario de conciertos y teatro en A Coruña para marzo</a>
+          </li>
+          <li>
+            <span class="rank">3</span>
+            <a href="#">Guía práctica para aparcar y llegar en bus urbano al entorno de la Glorieta de América</a>
+          </li>
+          <li>
+            <span class="rank">4</span>
+            <a href="#">La temporada sinfónica cierra el mes con un lleno en su programa principal</a>
+          </li>
+        </ol>
+      </div>
+
+      <div class="side-card">
+        <h3 class="side-title">Próximos eventos en el Palacio de la Ópera</h3>
+        <ul class="event-list">
+          <li>
+            <div class="event-date">13 de marzo</div>
+            <div><strong>Musical de Michael Jackson</strong></div>
+            <span class="event-status">Agotado</span>
+          </li>
+          <li>
+            <div class="event-date">20 de marzo</div>
+            <div><strong>Concierto de Primavera Sinfónica</strong></div>
+            <span class="event-status ok">Últimas entradas</span>
+          </li>
+          <li>
+            <div class="event-date">27 de marzo</div>
+            <div><strong>Gala de Humor Gallego</strong></div>
+            <span class="event-status ok">Disponible</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="footer">
+    <p><strong>La Crónica de A Coruña</strong> — Página simulada de demostración (contenido ficticio).</p>
+  </footer>
+
+  <script>
+    function copiarEnlace() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).then(function () {
+          alert("Enlace copiado al portapapeles.");
+        }).catch(function () {
+          alert("Enlace de la noticia listo para compartir.");
+        });
+      } else {
+        alert("Enlace de la noticia listo para compartir.");
+      }
+    }
+
+    function apuntarse(e) {
+      e.preventDefault();
+      var input = document.getElementById("emailInput");
+      var msg = document.getElementById("waitlistMsg");
+      if (input.value.trim() !== "") {
+        msg.style.display = "block";
+        input.value = "";
+      }
+    }
+  </script>
+</body>
+</html>
